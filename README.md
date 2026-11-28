@@ -18,7 +18,26 @@ Explore your coding mood in the [interactive preview](https://promptfm.hishammed
 
 ## Quick start
 
-On Linux or macOS, install the latest [prebuilt release](https://github.com/HishamM1/promptfm/releases/latest) without a Rust toolchain:
+Install a prebuilt binary without a Rust toolchain using Homebrew, Scoop, or the [latest GitHub Release](https://github.com/HishamM1/promptfm/releases/latest).
+
+### Homebrew — macOS and Linux
+
+```sh
+brew install HishamM1/promptfm/promptfm
+```
+
+This uses the project's [Homebrew tap](https://github.com/HishamM1/homebrew-promptfm). The formula has passed native macOS installation and version checks.
+
+### Scoop — Windows x64
+
+```powershell
+scoop bucket add promptfm https://github.com/HishamM1/promptfm
+scoop install promptfm
+```
+
+The project's custom bucket is available. Its manifest and release checksum are validated; a native Scoop installation is not yet verified.
+
+### Shell installer — Linux and macOS
 
 ```sh
 curl -fsSL https://github.com/HishamM1/promptfm/releases/latest/download/install.sh | sh
@@ -27,6 +46,8 @@ promptfm doctor
 ```
 
 The installer verifies the downloaded archive's SHA-256 checksum and installs to `~/.local/bin`. Add that directory to your `PATH` if needed. Linux binaries require glibc 2.34 or newer. On Windows x64, download the [latest ZIP and checksum](https://github.com/HishamM1/promptfm/releases/latest), verify the ZIP with `Get-FileHash`, extract it into a permanent folder, and add that folder to your user `PATH`.
+
+### Build from source
 
 To build from this source checkout instead:
 
@@ -50,7 +71,7 @@ Repeat `--agent` to connect several agents, or use `--all` to connect all detect
 promptfm install --agent codex --dry-run --json
 ```
 
-The GitHub Release and shell installer are available now. Cargo registry, Homebrew, Scoop, Winget, and Chocolatey packages are being prepared; their commands will be documented after their respective registries or taps are live.
+Winget is [submitted for review](https://github.com/microsoft/winget-pkgs/pull/491906) and is not in the catalog yet. Cargo registry and Chocolatey publication are pending publisher credentials; their registry install commands are not available yet. The Chocolatey package has passed native Windows installation and removal checks.
 
 ## How recommendations work
 
