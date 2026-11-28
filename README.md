@@ -1,3 +1,5 @@
+<img src="site/assets/favicon.svg" alt="PromptFM logo" width="64" height="64">
+
 # PromptFM
 
 **Your code has a soundtrack.**
@@ -7,6 +9,12 @@ PromptFM lets your existing coding agent choose music that fits a meaningful mom
 There is no extra model, AI API key, backend, telemetry, or conversation upload. Your coding agent continues launching normally. PromptFM runs as its stdio MCP subprocess and does not need a daemon.
 
 This is an early MVP. The core and local configuration adapters are implemented; live coding-agent sessions and non-Linux builds still need validation on their respective systems. See the limitations below before enabling automatic opening.
+
+![PromptFM landing page showing a coding session and its song recommendation](site/assets/readme-hero.webp)
+
+Explore your coding mood in the [interactive preview](https://promptfm.hishammedhat.com/), then make an album-style card to share. It runs entirely in your browser and needs no installation or account.
+
+![PromptFM interactive coding mood picker and album artwork](site/assets/readme-mood.webp)
 
 ## Quick start
 
@@ -33,16 +41,6 @@ promptfm install --agent codex --dry-run --json
 ```
 
 `cargo install promptfm`, `cargo binstall promptfm`, Homebrew, Scoop, Winget, and a shell installer are planned distribution channels. This repository does not claim that a package or official installer is published there. Build from source for now.
-
-## Website
-
-The static, dependency-free website and product preview are in [`site/`](site/). Start a local preview from the repository root:
-
-```sh
-python3 -m http.server 4173 --directory site
-```
-
-Then open `http://localhost:4173`. The mood examples are curated and deterministic; the card artwork is generated locally in the browser. No build step, account, or audio playback is required.
 
 ## How recommendations work
 

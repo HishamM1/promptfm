@@ -1,0 +1,8 @@
+name = "promptfm-site"
+compatibility_date = "2026-11-28"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "promptfm.hishammedhat.com", custom_domain = true }]
+
+[assets]
+directory = "./site"
