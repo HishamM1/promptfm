@@ -1,0 +1,58 @@
+name: Publish registries
+
+on:
+  workflow_dispatch:
+    inputs:
+      cargo:
+        description: Publish the current Cargo package to crates.io
+        type: boolean
+        default: false
+      chocolatey:
+        description: Submit the current Chocolatey package for moderation
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  cargo:
+    if: inputs.cargo
+    runs-on: ubuntu-latest
+    env:
+      CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+    steps:
+      - name: Check publishing credential
+        run: |
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo 'Configure the CARGO_REGISTRY_TOKEN repository secret before publishing to crates.io.' >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v6
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal
+      - name: Publish Cargo package
+        run: cargo publish --locked
+  chocolatey:
+    if: inputs.chocolatey
+    runs-on: windows-latest
+    env:
+      CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}
+    steps:
+      - name: Check publishing credential
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:CHOCO_API_KEY)) {
+            throw 'Configure the CHOCO_API_KEY repository secret before submitting to Chocolatey.'
+          }
+      - uses: actions/checkout@v6
+      - name: Pack and submit Chocolatey package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          choco pack packaging/chocolatey/promptfm.nuspec --output-directory dist
+          if ($LASTEXITCODE -ne 0) { throw 'Chocolatey packaging failed.' }
+          $packages = @(Get-ChildItem dist/*.nupkg)
+          if ($packages.Count -ne 1) { throw 'Expected exactly one Chocolatey package.' }
+          choco push $packages[0].FullName --source https://push.chocolatey.org/ --api-key "$env:CHOCO_API_KEY"
+          if ($LASTEXITCODE -ne 0) { throw 'Chocolatey submission failed.' }

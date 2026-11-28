@@ -1,0 +1,70 @@
+name: Package validation
+
+on:
+  push:
+    paths:
+      - "packaging/**"
+      - "bucket/**"
+      - ".github/workflows/package-validation.yml"
+  pull_request:
+    paths:
+      - "packaging/**"
+      - "bucket/**"
+      - ".github/workflows/package-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install and test formula
+        run: |
+          brew tap-new promptfm/validation
+          cp packaging/homebrew/promptfm.rb "$(brew --repository promptfm/validation)/Formula/promptfm.rb"
+          brew install promptfm/validation/promptfm
+          brew test promptfm/validation/promptfm
+          promptfm --version
+      - name: Uninstall formula
+        if: always()
+        run: |
+          if brew list --formula promptfm >/dev/null 2>&1; then
+            brew uninstall promptfm
+          fi
+  chocolatey:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Pack Chocolatey package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          choco pack packaging/chocolatey/promptfm.nuspec --output-directory dist
+          if ($LASTEXITCODE -ne 0) { throw 'Chocolatey packaging failed.' }
+      - name: Install and test package
+        shell: pwsh
+        run: |
+          choco install promptfm --source "$PWD/dist" --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Chocolatey installation failed.' }
+          $expected = ([xml](Get-Content packaging/chocolatey/promptfm.nuspec)).package.metadata.version
+          $actual = & "$env:ChocolateyInstall/bin/promptfm.exe" --version
+          if ($LASTEXITCODE -ne 0 -or $actual -ne "promptfm $expected") { throw 'Installed PromptFM version does not match the package.' }
+      - name: Uninstall package
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path "$env:ChocolateyInstall/lib/promptfm") {
+            choco uninstall promptfm --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Chocolatey uninstall failed.' }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chocolatey-package
+          path: dist/*.nupkg
+          if-no-files-found: error
