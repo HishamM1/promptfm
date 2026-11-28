@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Your code has a soundtrack. Discover your coding mood, share an original album-style card, and meet PromptFM: the open-source music companion for your coding agent.">
+  <meta property="og:title" content="PromptFM — Your code has a soundtrack.">
+  <meta property="og:description" content="Every bug. Every breakthrough. Every questionable commit. Find your coding soundtrack.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/social-card.svg">
+  <meta property="og:image:alt" content="PromptFM. Your code has a soundtrack. Acid-lime waveform and geometric vinyl artwork.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>PromptFM — Your code has a soundtrack.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/barlow-condensed-extrabold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="PromptFM home"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="m2 7 6 7-6 7M13 5v18M19 10v8M25 2v24M31 8v12"/></svg><span>prompt<span class="brand-fm">fm</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#integrations">Integrations</a><a href="docs/">Documentation</a><a href="https://github.com/HishamM1/promptfm" rel="noopener noreferrer">GitHub</a><a class="nav-start" href="#get-started">Get started</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-heading">
+        <h1 id="hero-title">Your code has a<br><span class="soundtrack-word">soundtrack<span class="word-dot">.</span><svg viewBox="0 0 540 22" aria-hidden="true"><path d="M0 11h15l4-5 4 10 4-15 4 20 4-14 4 8 4-4h15l4-7 4 14 4-17 4 20 4-14 4 8 4-4h19l4-5 4 10 4-15 4 20 4-14 4 8 4-4h21l4-7 4 14 4-17 4 20 4-14 4 8 4-4h17l4-5 4 10 4-15 4 20 4-14 4 8 4-4h19l4-7 4 14 4-17 4 20 4-14 4 8 4-4h20l4-5 4 10 4-15 4 20 4-14 4 8 4-4h19l4-7 4 14 4-17 4 20 4-14 4 8 4-4h19l4-5 4 10 4-15 4 20 4-14 4 8 4-4h19l4-7 4 14 4-17 4 20 4-14 4 8 4-4h32"/></svg></span></h1>
+        <div class="hero-intro"><p>Every bug. Every breakthrough. <br>Every questionable commit. <br><strong>Your agent finds the music for it.</strong></p><a class="text-link" href="#soundtrack">Find your coding soundtrack</a></div>
+      </div>
+      <div class="hero-actions"><a class="button button-lime" href="#get-started">Get PromptFM<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></svg></a><a class="button button-outline" href="#session-demo">See it in action<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 8 6-8 6Z"/></svg></a><span class="hero-trust">Open source <span>·</span> Built with Rust <span>·</span> No extra AI keys</span></div>
+      <div class="session-deck" id="session-demo">
+        <div class="deck-top"><span><span class="signal-indicator" aria-hidden="true"></span> A coding session, tuned in.</span><span class="preview-label">Product preview · no playback</span></div>
+        <div class="session-terminal" aria-label="Example coding conversation">
+          <div class="terminal-toolbar"><span class="terminal-path">~/one-more-fix</span><button class="icon-text" id="replay-session" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7a7 7 0 1 1-1 6M4 2v5h5"/></svg>Replay session</button></div>
+          <div class="terminal-lines">
+            <p class="command"><span>$</span> codex<span class="cursor" aria-hidden="true"></span></p>
+            <div class="conversation-line" data-line="0"><span class="speaker">YOU</span><p>Why is this race condition<br class="desktop-break"> still happening?</p></div>
+            <div class="conversation-line" data-line="1"><span class="speaker speaker-agent">AGENT</span><p>I found it. The async operation<br class="desktop-break"> wasn’t being awaited.</p></div>
+            <div class="conversation-line" data-line="2"><span class="speaker">YOU</span><p>You’re kidding. That’s it?</p></div>
+            <div class="conversation-line" data-line="3"><span class="speaker speaker-agent">AGENT</span><p>Fixed. <span class="tests-passing">All 42 tests are passing.</span></p></div>
+          </div>
+          <div class="terminal-bottom"><span class="terminal-count">a very long afternoon</span><span class="demo-note">Illustrative conversation</span></div>
+        </div>
+        <div class="hero-record" id="hero-record">
+          <div class="record-top"><span class="record-status">NOW RECOMMENDING</span><button class="icon-button" id="visualizer-toggle" type="button" aria-label="Pause animations" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg></button></div>
+          <div class="record-art"><canvas id="hero-art" width="560" height="560" aria-label="Original purple vinyl-inspired geometric artwork"></canvas><span class="art-stamp">PROMPTFM<br>SESSION SELECTS</span></div>
+          <div class="record-info"><div><h2>In the End</h2><p>Linkin Park</p></div><span class="record-catalog">PFM—001<br>ALT / RELEASE</span></div>
+          <div class="hero-wave waveform" aria-hidden="true"></div>
+          <p class="record-reason">Two hours. One missing <code>await</code>.</p>
+          <span class="record-mood">Debugging redemption</span>
+        </div>
+      </div>
+      <div class="deck-caption"><span>You bring the code. Your agent brings the music.</span><span>Music for the current chapter.</span></div>
+    </section>
+    <section class="mood-section" id="soundtrack" aria-labelledby="mood-heading">
+      <div class="shell">
+        <div class="section-heading"><h2 id="mood-heading">Every coding session<br>has a <em>frequency.</em></h2><div><p>What’s yours today?</p><span class="small-copy">A curated preview, ready in your browser.<br>No install or account; sound stays off.</span></div></div>
+        <div class="mood-instrument">
+          <div class="mood-controls">
+            <div class="instrument-label"><span>SELECT YOUR SESSION</span><span class="mono" id="mood-frequency">108.4 FM</span></div>
+            <div class="mood-buttons" role="group" aria-label="Choose your coding mood">
+              <button class="mood-button is-active" type="button" data-mood="finally-fixed-it" aria-pressed="true"><span class="mood-symbol" aria-hidden="true">✳</span><span>Finally fixed it</span><span class="key-label">A</span></button>
+              <button class="mood-button" type="button" data-mood="debugging-hell" aria-pressed="false"><span class="mood-symbol" aria-hidden="true">⌁</span><span>Debugging hell</span><span class="key-label">B</span></button>
+              <button class="mood-button" type="button" data-mood="deep-focus" aria-pressed="false"><span class="mood-symbol" aria-hidden="true">◎</span><span>Deep focus</span><span class="key-label">C</span></button>
+              <button class="mood-button" type="button" data-mood="long-haul" aria-pressed="false"><span class="mood-symbol" aria-hidden="true">◌</span><span>Long-haul task</span><span class="key-label">D</span></button>
+              <button class="mood-button" type="button" data-mood="shipping-at-3-am" aria-pressed="false"><span class="mood-symbol" aria-hidden="true">◒</span><span>Shipping at 3 AM</span><span class="key-label">E</span></button>
+              <button class="mood-button" type="button" data-mood="everything-is-broken" aria-pressed="false"><span class="mood-symbol" aria-hidden="true">╳</span><span>Everything is broken</span><span class="key-label">F</span></button>
+              <button class="mood-button" type="button" data-mood="vibe-coding" aria-pressed="false"><span class="mood-symbol" aria-hidden="true">≈</span><span>Vibe coding</span><span class="key-label">G</span></button>
+              <button class="mood-button" type="button" data-mood="creative-flow" aria-pressed="false"><span class="mood-symbol" aria-hidden="true">◩</span><span>Creative flow</span><span class="key-label">H</span></button>
+              <button class="mood-button" type="button" data-mood="refactoring-my-life" aria-pressed="false"><span class="mood-symbol" aria-hidden="true">⋈</span><span>Refactoring my life</span><span class="key-label">I</span></button>
+            </div>
+            <label class="provider-label" for="music-provider">OPEN YOUR TRACK IN</label>
+            <div class="provider-select"><select id="music-provider"><option value="spotify">Spotify</option><option value="youtube-music">YouTube Music</option><option value="apple-music">Apple Music</option><option value="youtube">YouTube</option><option value="deezer">Deezer</option><option value="tidal">TIDAL</option><option value="anghami">Anghami</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></div>
+            <p class="provider-note" id="provider-note">Links open provider search results. Playback is up to you.</p>
+          </div>
+          <div class="mood-output">
+            <div class="sleeve-preview" id="sleeve-preview">
+              <div class="sleeve-top"><span class="mini-brand">promptfm</span><span class="sleeve-code" id="sleeve-code">SESSION—1084</span></div>
+              <div class="mood-art-wrap"><canvas id="mood-art" width="800" height="800" aria-label="Original abstract artwork for your selected coding mood"></canvas><div class="art-caption"><span id="mood-identity">DEBUGGER REDEEMED</span><span id="mood-index">A / 09</span></div></div>
+              <div class="mood-track" aria-live="polite" aria-atomic="true"><h3 id="mood-song">Don’t Stop Me Now</h3><p id="mood-artist">Queen</p><p class="mood-reason" id="mood-reason">The build is green. You’re unstoppable.</p></div>
+              <div class="mood-wave waveform" id="mood-wave" aria-hidden="true"></div>
+              <div class="sleeve-footer"><span>YOUR CODE HAS A SOUNDTRACK.</span><span>CURATED PREVIEW</span></div>
+            </div>
+            <div class="mood-actions"><a class="button button-lime" id="track-link" href="https://open.spotify.com/search/Don%27t%20Stop%20Me%20Now%20Queen" target="_blank" rel="noopener noreferrer">Find track on Spotify<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M9 5H4v11h11v-5"/></svg></a><button class="button button-outline" id="download-card" type="button">Download sleeve<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></svg></button></div>
+            <div class="share-row"><button class="text-link" id="copy-mood" type="button">Copy mood link</button><button class="text-link" id="share-mood" type="button">Share soundtrack</button><span>Made to pass around.</span></div>
+          </div>
+        </div>
+        <div class="mood-footnote"><p>Selected by humans for this preview. In your coding session, your existing agent chooses the song—including a low-key companion for the long haul.</p><p id="interaction-status" role="status" aria-live="polite"></p></div>
+      </div>
+    </section>
+    <section class="how-section shell" id="how-it-works" aria-labelledby="how-heading">
+      <div class="section-heading"><h2 id="how-heading">Keep coding. <br><em>The music finds you.</em></h2><p class="section-intro">PromptFM lives quietly beside the work. Your coding agent already knows the story. Now it can pick the closing track.</p></div>
+      <div class="how-flow">
+        <article><div class="flow-head"><span class="flow-mark" aria-hidden="true"><svg viewBox="0 0 54 54"><path d="m9 15 12 12L9 39M28 39h17"/></svg></span><h3>Same agent. <br>Better atmosphere.</h3></div><p>Launch your coding agent as usual. PromptFM adds a little music taste to its instructions, through a local MCP connection.</p></article>
+        <article><div class="flow-head"><span class="flow-mark" aria-hidden="true"><svg viewBox="0 0 54 54"><path d="M6 27h7l4-12 6 24 6-30 6 36 5-18h8"/></svg></span><h3>A moment worth <br>a soundtrack.</h3></div><p>A breakthrough. A glorious refactor. A missing <code>await</code>. Your agent selects a real song when the moment feels right.</p></article>
+        <article><div class="flow-head"><span class="flow-mark" aria-hidden="true"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="19"/><circle cx="27" cy="27" r="12"/><circle cx="27" cy="27" r="4"/><path d="m39 13-8 10"/></svg></span><h3>Your music. <br>Your call.</h3></div><p>Get a link, ask before opening, or explicitly opt into automatic opening. Suggest only is always the starting point.</p></article>
+      </div>
+      <div class="longhaul-note"><span class="longhaul-mark" aria-hidden="true">◌</span><p><strong>Long task ahead?</strong> Your agent can suggest a calm companion track for the stretch—ambient, instrumental, or a little lobby-lounge elevator music.</p><span class="longhaul-note-tag">THE LONG-HAUL MIX</span></div>
+    </section>
+    <section class="integration-section" id="integrations" aria-labelledby="integration-heading"><div class="shell">
+      <div class="section-heading"><h2 id="integration-heading">Your agent. <br><em>In the band.</em></h2><div><p>Built for the tools you already use.</p><a class="text-link" href="docs/#agents">Check integration details</a></div></div>
+      <div class="agent-list"><div><span class="agent-mark">C<span class="mark-rays" aria-hidden="true"></span></span><h3>Claude Code</h3><span>claude</span></div><div><span class="agent-mark mark-codex" aria-hidden="true">&gt;_</span><h3>Codex</h3><span>codex</span></div><div><span class="agent-mark mark-agy" aria-hidden="true">A</span><h3>Antigravity</h3><span>agy</span></div><div><span class="agent-mark mark-opencode" aria-hidden="true">O</span><h3>OpenCode</h3><span>v2</span></div><div><span class="agent-mark mark-gemini" aria-hidden="true">✦</span><h3>Gemini CLI</h3><span>gemini</span></div></div>
+      <p class="integration-disclosure">Installation adapters are implemented. Live host sessions are still being validated. Other MCP-compatible agents can use manual setup.</p>
+      <div class="provider-strip"><span>FIND YOUR MUSIC ON</span><p>Spotify <span>/</span> YouTube Music <span>/</span> Apple Music <span>/</span> YouTube <span>/</span> Deezer <span>/</span> TIDAL <span>/</span> Anghami</p><small>Search links, with no account connected to PromptFM. <a href="docs/#providers">Coverage details</a></small></div>
+    </div></section>
+    <section class="principles shell" aria-labelledby="principles-heading"><h2 id="principles-heading">Good taste. <br><em>Small footprint.</em></h2><div class="principle-list"><div><h3>Keep your current agent.</h3><p>PromptFM uses the model already part of your coding agent. It requires no separate AI account or API key.</p></div><div><h3>Your session stays yours.</h3><p>PromptFM never receives or uploads transcripts. Preferences and recommendation history stay on your machine.</p></div><div><h3>Respect the current track.</h3><p>Music links are suggested by default. Automatic opening needs your explicit local consent. Unknown playback blocks idle-only opening.</p></div><div><h3>Open source. Rust underneath.</h3><p>A small local CLI and an MCP subprocess. It runs when your agent needs it, with no daemon to keep open.</p></div></div></section>
+    <section class="start-section" id="get-started" aria-labelledby="start-heading"><div class="shell start-layout"><div><h2 id="start-heading">Give your next <br>commit a <em>B-side.</em></h2><p>Build PromptFM from the source checkout. <br>Then keep coding. The music will find you.</p></div><div class="install-box"><div class="install-label"><span>FROM YOUR SOURCE CHECKOUT</span><span>RUST / CARGO</span></div><div class="copy-command"><code>cargo install --path . --locked</code><button class="copy-button" type="button" data-copy="cargo install --path . --locked" aria-label="Copy Cargo installation command"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V3H3v10h4"/></svg></button></div><div class="install-next"><code><span>$</span> promptfm install<br><span>$</span> promptfm doctor</code></div><a class="text-link" href="docs/#quick-start">Read the installation guide</a><p>Early MVP. Cargo registry packages and binary releases aren’t published yet.</p></div></div></section>
+    <section class="faq shell" aria-labelledby="faq-heading"><h2 id="faq-heading">A few liner notes.</h2><div class="faq-items"><details><summary>Is the website generating songs with AI?</summary><p>No. This website is a curated, deterministic preview. Pick a mood to explore examples and download original artwork. In the CLI, your existing coding agent makes recommendations from the session context.</p></details><details><summary>Does PromptFM play music automatically?</summary><p>It suggests links by default. You can authorize other opening policies locally. Opening a provider search page does not guarantee that playback starts. Current native detectors cannot confirm system-wide idle, so idle-only mode currently suggests instead of opening.</p></details><details><summary>Do I need another AI or music account?</summary><p>PromptFM needs no separate AI account or API key. Music links use public provider search pages without connecting your music account. The provider may require its own login or subscription for playback.</p></details><details><summary>Can I use it with any MCP-compatible agent?</summary><p>Five automatic installation adapters are implemented. Other hosts can be configured manually with the stdio MCP server and canonical instructions. Check the documentation for the actual coverage and limitations.</p></details></div></section>
+  </main>
+  <footer class="site-footer shell"><a class="brand" href="./" aria-label="PromptFM home"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="m2 7 6 7-6 7M13 5v18M19 10v8M25 2v24M31 8v12"/></svg><span>prompt<span class="brand-fm">fm</span></span></a><p>Independent software. Excellent company.</p><div><a href="docs/">Documentation</a><a href="docs/#privacy">Privacy</a><a href="docs/#open-source">Open source</a></div><span class="footer-signoff">END OF SIDE A.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
