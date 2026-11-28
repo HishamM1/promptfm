@@ -14,9 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-24.04
+          - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
-          - os: ubuntu-24.04-arm
+          - os: ubuntu-22.04-arm
             target: aarch64-unknown-linux-gnu
           - os: macos-latest
             target: x86_64-apple-darwin
@@ -46,6 +46,27 @@ jobs:
           echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
       - name: Build
         run: cargo build --locked --release --target ${{ matrix.target }}
+      - name: Check Linux glibc compatibility
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          RELEASE_TARGET: ${{ matrix.target }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import subprocess
+
+          binary = f"target/{os.environ['RELEASE_TARGET']}/release/promptfm"
+          output = subprocess.run(["readelf", "--version-info", binary], check=True, capture_output=True, text=True).stdout
+          versions = {tuple(map(int, value.split("."))) for value in re.findall(r"\bGLIBC_(\d+(?:\.\d+)+)\b", output)}
+          if not versions:
+              raise SystemExit("No glibc requirements found in the Linux binary")
+          highest = max(versions)
+          print("Maximum required glibc:", ".".join(map(str, highest)))
+          if highest > (2, 35):
+              raise SystemExit("Linux release requires glibc newer than 2.35")
+          PY
       - name: Archive Unix binary and checksum
         if: runner.os != 'Windows'
         shell: bash
