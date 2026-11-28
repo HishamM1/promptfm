@@ -1,0 +1,26 @@
+{
+    "version": "0.1.1",
+    "description": "Local coding soundtrack companion powered by your existing agent",
+    "homepage": "https://promptfm.hishammedhat.com",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/HishamM1/promptfm/releases/download/v0.1.1/promptfm-x86_64-pc-windows-msvc-v0.1.1.zip",
+            "hash": "da2af028b494c2769b07875ec4dd0a2ca24368d0164e646273ee5f7d160236f3"
+        }
+    },
+    "bin": "promptfm.exe",
+    "checkver": {
+        "github": "https://github.com/HishamM1/promptfm"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/HishamM1/promptfm/releases/download/v$version/promptfm-x86_64-pc-windows-msvc-v$version.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    }
+}

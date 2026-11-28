@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>promptfm</id>
+    <version>0.1.1</version>
+    <title>PromptFM</title>
+    <authors>PromptFM contributors</authors>
+    <owners>HishamM1</owners>
+    <projectUrl>https://promptfm.hishammedhat.com</projectUrl>
+    <packageSourceUrl>https://github.com/HishamM1/promptfm/tree/main/packaging/chocolatey</packageSourceUrl>
+    <projectSourceUrl>https://github.com/HishamM1/promptfm</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/HishamM1/promptfm/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/HishamM1/promptfm/blob/v0.1.1/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <summary>Your code has a soundtrack.</summary>
+    <description>PromptFM is a local coding soundtrack companion that uses your existing coding agent to recommend music at meaningful moments. It runs as a local MCP server and enforces preferences, cooldowns, and permission to open music links. No extra model, API key, or backend is required. This package supports Windows x64.</description>
+    <releaseNotes>https://github.com/HishamM1/promptfm/releases/tag/v0.1.1</releaseNotes>
+    <tags>promptfm music cli mcp developer-tools portable</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
