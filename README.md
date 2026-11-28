@@ -8,7 +8,7 @@ PromptFM lets your existing coding agent choose music that fits a meaningful mom
 
 There is no extra model, AI API key, backend, telemetry, or conversation upload. Your coding agent continues launching normally. PromptFM runs as its stdio MCP subprocess and does not need a daemon.
 
-This is an early MVP. The core and local configuration adapters are implemented; live coding-agent sessions and non-Linux builds still need validation on their respective systems. See the limitations below before enabling automatic opening.
+This is an early MVP. The core and local configuration adapters are implemented; live coding-agent sessions and native playback on macOS and Windows still need validation on their respective systems. See the limitations below before enabling automatic opening.
 
 ![PromptFM landing page showing a coding session and its song recommendation](site/assets/readme-hero.webp)
 
@@ -18,7 +18,17 @@ Explore your coding mood in the [interactive preview](https://promptfm.hishammed
 
 ## Quick start
 
-With a stable Rust toolchain and this source checkout:
+On Linux or macOS, install the latest [prebuilt release](https://github.com/HishamM1/promptfm/releases/latest) without a Rust toolchain:
+
+```sh
+curl -fsSL https://github.com/HishamM1/promptfm/releases/latest/download/install.sh | sh
+promptfm install
+promptfm doctor
+```
+
+The installer verifies the downloaded archive's SHA-256 checksum and installs to `~/.local/bin`. Add that directory to your `PATH` if needed. Linux binaries require glibc 2.34 or newer. On Windows x64, download the [latest ZIP and checksum](https://github.com/HishamM1/promptfm/releases/latest), verify the ZIP with `Get-FileHash`, extract it into a permanent folder, and add that folder to your user `PATH`.
+
+To build from this source checkout instead:
 
 ```sh
 cargo install --path . --locked
@@ -40,7 +50,7 @@ Repeat `--agent` to connect several agents, or use `--all` to connect all detect
 promptfm install --agent codex --dry-run --json
 ```
 
-`cargo install promptfm`, `cargo binstall promptfm`, Homebrew, Scoop, Winget, and a shell installer are planned distribution channels. This repository does not claim that a package or official installer is published there. Build from source for now.
+The GitHub Release and shell installer are available now. Cargo registry, Homebrew, Scoop, Winget, and Chocolatey packages are being prepared; their commands will be documented after their respective registries or taps are live.
 
 ## How recommendations work
 
@@ -257,7 +267,7 @@ cargo test --locked --all-features
 cargo build --locked --release
 ```
 
-CI is configured to check Linux, macOS, and Windows. The tag workflow prepares archives and SHA-256 checksum artifacts for Linux x86_64/aarch64, macOS Intel/Apple Silicon, and Windows x86_64. It does not publish a release, a package, or a domain. Those workflows have to run in the eventual repository before their cross-platform results can be claimed.
+CI checks Linux, macOS, and Windows. A version tag builds and publishes GitHub Release archives and SHA-256 checksums for Linux x86_64/aarch64, macOS Intel/Apple Silicon, and Windows x86_64. The Linux release workflow rejects binaries that require glibc newer than 2.35.
 
 ## Roadmap
 
@@ -266,6 +276,6 @@ CI is configured to check Linux, macOS, and Windows. The tag workflow prepares a
 - Real host-session validation for all three priority adapters and environment override support.
 - Additional adapters after their current configuration and permission models are verified.
 - Optional official provider APIs for exact tracks, without weakening local permissions.
-- Signed release artifacts, Cargo publication, and reviewed package-manager manifests.
+- Signed release artifacts and registry publication.
 
-The provisional license is [MIT](LICENSE), subject to maintainer approval before publication.
+PromptFM is licensed under [MIT](LICENSE).
